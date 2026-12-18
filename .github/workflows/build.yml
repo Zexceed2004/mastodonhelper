@@ -22,9 +22,8 @@ jobs:
           tar -xf iPhoneOS15.6.sdk.tar.xz -C $HOME/theos/sdks/
 
       - name: Build rootless .deb package
-        env:
-          THEOS: ${{ runner.home }}/theos
         run: |
+          export THEOS=$HOME/theos
           make package FINALPACKAGE=1
 
       - name: Upload .deb artifact
