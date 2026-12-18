@@ -7,27 +7,23 @@ on:
 
 jobs:
   build:
-    runs-on: macos-latest
+    # Linux runners start in seconds; macos-latest was stuck waiting in the queue.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Theos and dependencies
-        run: |
-          brew install ldid xz
-          git clone --recursive https://github.com/theos/theos.git $HOME/theos
-          mkdir -p $HOME/theos/sdks
-          curl -fL https://github.com/theos/sdks/releases/latest/download/iPhoneOS15.6.sdk.tar.xz -o iPhoneOS15.6.sdk.tar.xz
-          tar -xf iPhoneOS15.6.sdk.tar.xz -C $HOME/theos/sdks/
+      - name: Install Theos (toolchain + iOS SDKs)
+        uses: Randomblock1/theos-action@v1
 
       - name: Build rootless .deb package
-        run: |
-          export THEOS=$HOME/theos
-          make package FINALPACKAGE=1
+        run: make package FINALPACKAGE=1
 
       - name: Upload .deb artifact
         uses: actions/upload-artifact@v4
         with:
           name: MastodonEnhancer-rootless-deb
           path: packages/*.deb
+          if-no-files-found: error
