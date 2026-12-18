@@ -1,0 +1,9 @@
+Package: com.custom.mastodonenhancer
+Name: MastodonEnhancer
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: Adds video download button and disables sensitive media blur in Mastodon.
+Maintainer: Local
+Author: Local
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)
